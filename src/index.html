@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' asset: http://asset.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data: https:; connect-src ipc: http://ipc.localhost">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UmbrellaLib</title>
+  <link rel="icon" type="image/png" href="assets/umbrella-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="workspace-ui"></div>
+  <header class="bar">
+    <a class="brand" href="#/" aria-label="UmbrellaLib library"><img class="brand-icon" src="assets/umbrella-icon.png" alt="" width="27" height="27"><span>UmbrellaLib</span></a>
+    <input id="search" class="search" type="search" placeholder="Search your games" aria-label="Search games" autocomplete="off">
+    <input id="discoverySearch" class="search" type="search" placeholder="Search store games" aria-label="Search store games" autocomplete="off" hidden>
+    <input id="newsSearch" class="search" type="search" placeholder="Search game news" aria-label="Search Google News for a game" autocomplete="off" hidden>
+    <div class="scan"><span id="status" class="status" role="status"></span><nav class="bar-actions" aria-label="Main navigation"><button id="libraryBtn" class="btn" aria-current="page">Library</button><button id="discoveryBtn" class="btn">Find games</button><button id="newsBtn" class="btn">News</button><button id="settingsBtn" class="btn">Settings</button><button id="scanBtn" class="btn">Scan now</button></nav></div>
+    <div id="progress" class="progress" role="progressbar" aria-label="Game library scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
+  </header>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <main id="view"><div class="empty startup"><h2>Loading your library…</h2><p>Scanning installed games and checking cached artwork.</p></div></main>
+  <script src="main.js" defer></script>
+  <script src="news-reader-extractor.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

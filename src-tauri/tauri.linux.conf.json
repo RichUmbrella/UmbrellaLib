@@ -1,0 +1,53 @@
+{
+  "app": {
+    "security": {
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "requireLiteralLeadingDot": false,
+          "allow": [
+            "$APPDATA/**/*",
+            "$HOME/**/*"
+          ]
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": false,
+    "category": "Game",
+    "shortDescription": "Unified PC & emulator game library",
+    "longDescription": "UmbrellaLib scans and organizes your installed PC and emulator games with automatic cover art, store discovery, and game news.",
+    "targets": [
+      "rpm"
+    ],
+    "resources": [
+      "resources/gamenewshub-scanner.cjs",
+      "resources/news-matching.cjs",
+      "resources/news-reader.cjs",
+      "resources/node-service.cjs",
+      "resources/release-version.cjs",
+      "resources/scanner.cjs",
+      "resources/linux-compat.cjs",
+      "resources/portable-updater.ps1",
+      "resources/node",
+      "resources/node_modules/detect-libc/**/*",
+      "resources/node_modules/semver/**/*",
+      "resources/node_modules/sharp/**/*",
+      "resources/node_modules/@img/colour/**/*",
+      "resources/node_modules/@img/sharp-linux-x64/**/*",
+      "resources/node_modules/@img/sharp-libvips-linux-x64/**/*"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png"
+    ],
+    "linux": {
+      "rpm": {}
+    }
+  }
+}

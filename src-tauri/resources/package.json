@@ -1,0 +1,7 @@
+{
+  "name": "umbrellalib-resources",
+  "private": true,
+  "dependencies": {
+    "sharp": "0.35.5"
+  }
+}

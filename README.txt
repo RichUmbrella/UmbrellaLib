@@ -8,6 +8,8 @@ UmbrellaLib is a Windows game-library launcher that brings games from several PC
 2. Extract the **entire ZIP** to a folder. Keep `UmbrellaLib.exe` and the `resources` folder together.
 3. Open `UmbrellaLib.exe`.
 
+On Linux, download the `.AppImage` from the same page, make it executable (`chmod +x UmbrellaLib-*.AppImage`) and run it. It needs WebKitGTK 4.1 (`webkit2gtk4.1` on Fedora, `libwebkit2gtk-4.1-0` on Ubuntu), which most desktops already have. An `.rpm` is also available for Fedora.
+
 The portable build targets **64-bit Windows** and requires the Microsoft Edge WebView2 Runtime. Node.js does not need to be installed because the scanner runtime is bundled. The ZIP does not include games, emulators, or launcher installations.
 
 ## Features
@@ -52,8 +54,12 @@ UmbrellaLib stores its settings, library cache, and artwork/icon cache in the cu
 
 ## Build from source
 
-Building on Windows requires Node.js, Rust, Microsoft C++ build tools, and the Windows SDK.
+You need Rust, Node.js 22, the Tauri CLI (`cargo install tauri-cli --version "^2"`) and, on Linux, the WebKitGTK 4.1 and GTK 3 development packages.
 
-```powershell
-npm install
-npm run tauri -- dev
+The app runs its scanner with a bundled Node.js binary, which is not stored in git:
+
+1. Copy a Node.js 22 binary to `src-tauri/resources/node` (`node.exe` on Windows).
+2. Install the image library: `npm install --prefix src-tauri/resources`
+3. Build: `cd src-tauri && cargo tauri build` (Linux makes an RPM; add `--bundles appimage` for an AppImage).
+
+For development, run `cargo tauri dev` in `src-tauri`. The interface is plain HTML, CSS and JavaScript in `src/`; `src/generated/workspace.js` is a prebuilt bundle.

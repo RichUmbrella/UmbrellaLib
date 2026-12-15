@@ -1,0 +1,8 @@
+{
+  "name": "umbrellalib-frontend",
+  "version": "2.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"console.log('frontend build: using raw src/')\""
+  }
+}
