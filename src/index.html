@@ -1,27 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="black" data-glass="on">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' asset: http://asset.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data: https:; connect-src ipc: http://ipc.localhost">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UmbrellaLib</title>
   <link rel="icon" type="image/png" href="assets/umbrella-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app/app.css">
+  <link rel="stylesheet" href="app/murky.css">
 </head>
 <body>
-  <div id="workspace-ui"></div>
-  <header class="bar">
-    <a class="brand" href="#/" aria-label="UmbrellaLib library"><img class="brand-icon" src="assets/umbrella-icon.png" alt="" width="27" height="27"><span>UmbrellaLib</span></a>
-    <input id="search" class="search" type="search" placeholder="Search your games" aria-label="Search games" autocomplete="off">
-    <input id="discoverySearch" class="search" type="search" placeholder="Search store games" aria-label="Search store games" autocomplete="off" hidden>
-    <input id="newsSearch" class="search" type="search" placeholder="Search game news" aria-label="Search Google News for a game" autocomplete="off" hidden>
-    <div class="scan"><span id="status" class="status" role="status"></span><nav class="bar-actions" aria-label="Main navigation"><button id="libraryBtn" class="btn" aria-current="page">Library</button><button id="discoveryBtn" class="btn">Find games</button><button id="newsBtn" class="btn">News</button><button id="settingsBtn" class="btn">Settings</button><button id="scanBtn" class="btn">Scan now</button></nav></div>
-    <div id="progress" class="progress" role="progressbar" aria-label="Game library scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
-  </header>
+  <div id="ambient" aria-hidden="true"><i></i><i></i></div>
+  <div id="shell" class="shell">
+    <header class="topbar glass" data-tauri-drag-region="deep">
+      <div class="brand">
+        <a href="#/" aria-label="UmbrellaLib home"><img src="assets/umbrella-icon.png" alt="" width="28" height="28" draggable="false"></a>
+        <span>UmbrellaLib</span>
+      </div>
+      <div class="app-tools">
+        <label class="searchbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="search" type="search" placeholder="Search your library" aria-label="Search your library" autocomplete="off" spellcheck="false">
+        </label>
+        <button id="quickBtn" class="btn ghost quick" type="button" title="Quick launch (Ctrl+K)"><span>Quick launch</span><kbd>Ctrl K</kbd></button>
+        <span id="status" class="status" role="status"></span>
+        <button id="scanBtn" class="btn small glass-btn scan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg><span class="btn-label">Scan</span></button>
+      </div>
+      <div class="window-controls" aria-label="Window controls" role="group">
+        <button id="winMin" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16"><path d="M2 8h12"/></svg></button>
+        <button id="winMax" aria-label="Maximize" title="Maximize"><svg viewBox="0 0 16 16"><path class="restore" d="M6 2.5V2a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1"/><rect x="2.5" y="2.5" width="11" height="11" rx="2"/></svg></button>
+        <button id="winClose" aria-label="Close window" title="Close window"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></svg></button>
+      </div>
+      <div id="progress" class="progress" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+    </header>
+    <aside id="rail" class="rail glass" aria-label="Navigation">
+      <nav class="rail-nav" aria-label="Main">
+        <a class="rail-item" href="#/" data-route="home" title="Home"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span class="rail-label">Home</span></a>
+        <a class="rail-item" href="#/search" data-route="search" title="Find games"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span class="rail-label">Find games</span></a>
+        <a class="rail-item" href="#/news" data-route="news" title="News"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6a1 1 0 0 1-1-1zM16 9h3v9a1 1 0 0 1-1 1h-2M8 9h5M8 12.5h5M8 16h3"/></svg><span class="rail-label">News</span></a>
+      </nav>
+      <div class="rail-section">
+        <h2 class="rail-heading"><span class="rail-label">Library</span></h2>
+        <div id="collections" class="collections"></div>
+      </div>
+      <div class="rail-foot">
+        <a class="rail-item" href="#/settings" data-route="settings" title="Settings"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><span class="rail-label">Settings</span></a>
+        <button id="railToggle" class="rail-item rail-toggle" type="button"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 7 9.5 12l5 5"/></svg><span class="rail-label">Collapse</span></button>
+      </div>
+    </aside>
+    <div class="stage">
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-scrim"></div>
+    <div class="sheet-panel glass">
+      <button class="sheet-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+      <div class="sheet-body"></div>
+    </div>
+  </div>
+  <dialog id="palette" class="palette" aria-label="Quick launch">
+    <div class="palette-box glass">
+      <label class="searchbox palette-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input type="text" placeholder="Type a game to play it, or a page to open" aria-label="Quick launch" role="combobox" aria-controls="palette-list" aria-expanded="true" autocomplete="off" spellcheck="false"></label>
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <p class="palette-help"><kbd>Enter</kbd> play · <kbd>Shift Enter</kbd> details · <kbd>Esc</kbd> close</p>
+    </div>
+  </dialog>
   <div id="notice" class="notice" role="status" hidden></div>
-  <main id="view"><div class="empty startup"><h2>Loading your library…</h2><p>Scanning installed games and checking cached artwork.</p></div></main>
   <script src="main.js" defer></script>
   <script src="news-reader-extractor.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app/core.js" defer></script>
+  <script src="app/art.js" defer></script>
+  <script src="app/murky.js" defer></script>
+  <script src="app/library.js" defer></script>
+  <script src="app/game.js" defer></script>
+  <script src="app/game-edit.js" defer></script>
+  <script src="app/discover.js" defer></script>
+  <script src="app/news.js" defer></script>
+  <script src="app/settings.js" defer></script>
+  <script src="app/appearance.js" defer></script>
+  <script src="app/dialogs.js" defer></script>
+  <script src="app/glass.js" defer></script>
+  <script src="app/window.js" defer></script>
+  <script src="app/shell.js" defer></script>
 </body>
 </html>

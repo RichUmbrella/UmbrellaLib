@@ -62,4 +62,4 @@ The app runs its scanner with a bundled Node.js binary, which is not stored in g
 2. Install the image library: `npm install --prefix src-tauri/resources`
 3. Build: `cd src-tauri && cargo tauri build` (Linux makes an RPM; add `--bundles appimage` for an AppImage).
 
-For development, run `cargo tauri dev` in `src-tauri`. The interface is plain HTML, CSS and JavaScript in `src/`; `src/generated/workspace.js` is a prebuilt bundle.
+For development, run `cargo tauri dev` in `src-tauri`. The interface is plain HTML, CSS and JavaScript in `src/` with classic deferred scripts in `src/app/`.
